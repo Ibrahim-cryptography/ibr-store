@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBR Store | متجر التطبيقات والأدوات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #10b981;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+
+        header {
+            background: var(--card-bg); border-bottom: 1px solid var(--border);
+            padding: 1rem 5%; display: flex; justify-content: space-between;
+            align-items: center; gap: 1rem; flex-wrap: wrap; position: sticky; top: 0; z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem; font-weight: 800; color: var(--primary);
+            display: flex; align-items: center; gap: 0.6rem; text-decoration: none; letter-spacing: 0.5px;
+        }
+        .logo-badge {
+            background: var(--primary); color: white; width: 38px; height: 38px;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .search-bar { flex: 1; max-width: 380px; position: relative; }
+        .search-bar input {
+            width: 100%; padding: 0.65rem 1rem 0.65rem 2.4rem; border: 1px solid var(--border);
+            border-radius: 50px; outline: none; background: var(--bg-color);
+        }
+        .search-bar i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .admin-controls { display: flex; gap: 0.6rem; align-items: center; }
+        .btn {
+            padding: 0.6rem 1rem; border-radius: 10px; border: none; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            text-decoration: none; font-size: 0.9rem; transition: 0.2s;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-success { background: var(--secondary); color: white; }
+        .btn-warning { background: #fef3c7; color: #b45309; }
+        .btn-danger { background: #fee2e2; color: #dc2626; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+
+        .hero {
+            background: linear-gradient(135deg, #1e1b4b, #4f46e5); color: white;
+            margin: 1.5rem 5%; padding: 2.5rem 2rem; border-radius: var(--radius);
+        }
+        .hero h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+
+        .filters { padding: 0 5%; margin-bottom: 1.5rem; display: flex; gap: 0.6rem; overflow-x: auto; }
+        .filter-btn {
+            background: var(--card-bg); border: 1px solid var(--border); padding: 0.45rem 1.1rem;
+            border-radius: 50px; cursor: pointer; font-weight: 600; color: var(--text-muted); white-space: nowrap;
+        }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .container { padding: 0 5% 4rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+
+        .card {
+            background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem;
+            border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        .version-badge {
+            position: absolute; top: 1rem; left: 1rem; background: #eef2ff; color: var(--primary);
+            padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 800;
+        }
+        .card-header { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+        .app-icon {
+            width: 56px; height: 56px; border-radius: 14px; color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+        }
+        .changelog-box {
+            background: #f8fafc; border-right: 3px solid var(--secondary); padding: 0.5rem 0.8rem;
+            font-size: 0.83rem; color: var(--text-muted); margin: 0.8rem 0; border-radius: 4px;
+        }
+        .stats {
+            display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);
+            margin-bottom: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--border);
+        }
+        .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .actions .btn { flex: 1; }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(3px);
+            display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--card-bg); border-radius: var(--radius); width: 100%; max-width: 560px;
+            padding: 2rem; position: relative; max-height: 90vh; overflow-y: auto;
+        }
+        .runner-modal {
+            max-width: 900px; height: 85vh; padding: 0; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .runner-header {
+            padding: 0.8rem 1.2rem; background: #1e293b; color: white;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .runner-frame { flex: 1; width: 100%; border: none; background: white; }
+
+        .close-btn {
+            position: absolute; top: 1rem; left: 1rem; background: var(--bg-color); border: none;
+            width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 0.3rem; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 0.65rem; border: 1px solid var(--border); border-radius: 8px; outline: none;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; }
+        .tab {
+            flex: 1; padding: 0.5rem; text-align: center; border: 1px solid var(--border);
+            border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 700; background: var(--bg-color);
+        }
+        .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .history-item { padding: 0.8rem; border-bottom: 1px solid var(--border); }
+        .toast {
+            position: fixed; bottom: 20px; left: 20px; background: #0f172a; color: white;
+            padding: 0.8rem 1.4rem; border-radius: 10px; opacity: 0; transform: translateY(50px); transition: 0.3s; z-index: 2000;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        footer { text-align: center; padding: 2rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-badge"><i class="fa-solid fa-bolt"></i></div>
+            <span>IBR Store</span>
+        </a>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="ابحث في IBR Store...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="admin-controls" id="adminControls"></div>
+    </header>
+
+    <section class="hero">
+        <h1>مرحباً بك في IBR Store</h1>
+        <p>المنصة الرسمية لتشغيل وتنزيل أحدث التطبيقات والألعاب والأدوات الذكية مع تحديثات مستمرة.</p>
+    </section>
+
+    <section class="filters">
+        <button class="filter-btn active" data-platform="all">الكل</button>
+        <button class="filter-btn" data-platform="web"><i class="fa-solid fa-globe"></i> تطبيقات ويب</button>
+        <button class="filter-btn" data-platform="android"><i class="fa-brands fa-android"></i> أندرويد (APK)</button>
+        <button class="filter-btn" data-platform="windows"><i class="fa-brands fa-windows"></i> ويندوز (EXE)</button>
+        <button class="filter-btn" data-platform="ios"><i class="fa-brands fa-apple"></i> آيفون</button>
+    </section>
+
+    <main class="container">
+        <div class="grid" id="appsGrid"></div>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 <strong>IBR Store</strong></p>
+    </footer>
+
+    <!-- نافذة تسجيل دخول الإدارة -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2 style="margin-bottom: 1rem;">دخول إدارة IBR Store</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>كلمة المرور (الافتراضية: admin123)</label>
+                    <input type="password" id="adminPassInput" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة نشر / تحديث تطبيق -->
+    <div class="modal-overlay" id="appFormModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('appFormModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="formModalTitle" style="margin-bottom: 1.2rem;">نشر تطبيق جديد</h2>
+            <form id="appForm">
+                <input type="hidden" id="editAppId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم التطبيق *</label>
+                        <input type="text" id="fName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الإصدار *</label>
+                        <input type="text" id="fVersion" placeholder="v1.0.0" required>
+                    </div>
+                </div>
+                <div class="form-row" id="metaRow">
+                    <div class="form-group">
+                        <label>المنصة</label>
+                        <select id="fPlatform">
+                            <option value="web">تطبيق ويب (HTML/Web)</option>
+                            <option value="android">أندرويد (APK)</option>
+                            <option value="windows">ويندوز (EXE)</option>
+                            <option value="ios">آيفون (iOS)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>لون الأيقونة</label>
+                        <input type="color" id="fColor" value="#4f46e5" style="height:40px; padding:2px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>وصف التطبيق</label>
+                    <textarea id="fDesc" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ما الجديد في هذا الإصدار؟</label>
+                    <input type="text" id="fChangelog" placeholder="مثال: إصدار أولي / إضافة ميزات جديدة">
+                </div>
+                <div class="form-group">
+                    <label id="sourceLabel">مصدر التطبيق *</label>
+                    <div class="tabs">
+                        <div class="tab active" onclick="setSourceType('code', this)">لصق كود HTML</div>
+                        <div class="tab" onclick="setSourceType('file', this)">رفع ملف (.apk/.exe)</div>
+                        <div class="tab" onclick="setSourceType('url', this)">رابط مباشر</div>
+                    </div>
+                    <div id="box-code">
+                        <textarea id="fCode" rows="5" placeholder="ألصق كود HTML هنا" style="direction:ltr; font-family:monospace; font-size:0.8rem;"></textarea>
+                    </div>
+                    <div id="box-file" style="display:none;"><input type="file" id="fFile"></div>
+                    <div id="box-url" style="display:none;"><input type="url" id="fUrl" placeholder="https://..."></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:0.8rem;">حفظ ونشر في IBR Store</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تشغيل التطبيق داخل المتجر -->
+    <div class="modal-overlay" id="runnerModal">
+        <div class="modal runner-modal">
+            <div class="runner-header">
+                <strong id="runnerTitle">تشغيل التطبيق</strong>
+                <button class="btn btn-danger" style="padding:0.3rem 0.8rem;" onclick="closeRunner()">إغلاق</button>
+            </div>
+            <iframe id="runnerFrame" class="runner-frame" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe>
+        </div>
+    </div>
+
+    <!-- نافذة سجل التحديثات -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal" id="historyContent"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const builtInApps = [
+            {
+                id: 'ibr-1',
+                name: 'مُنجز - إدارة المهام',
+                platform: 'web',
+                version: 'v1.1.0',
+                description: 'تطبيق ذكي لإدارة المهام اليومية مع شريط نسبة الإنجاز والوضع الليلي.',
+                color: '#4f46e5',
+                fileExt: '.html',
+                sourceType: 'code',
+                size: '3.2 KB',
+                downloads: 124,
+                updatedAt: '2026/12/26',
+                history: [
+                    { version: 'v1.1.0', changelog: 'إضافة الوضع الليلي وشريط نسبة الإنجاز', date: '2026/12/26' },
+                    { version: 'v1.0.0', changelog: 'الإصدار الأولي للتطبيق', date: '2026/12/20' }
+                ],
+                htmlCode: `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--border:#e2e8f0}body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--border:#334155}body{font-family:Tahoma,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center;padding:30px 15px;margin:0}.app{background:var(--card);width:100%;max-width:440px;padding:24px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.1)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.prog-bg{background:var(--border);height:10px;border-radius:10px;overflow:hidden;margin-bottom:15px}.prog-fill{background:#10b981;height:100%;width:0%;transition:0.3s}.input-group{display:flex;gap:8px;margin-bottom:15px}input{flex:1;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none}button{background:#4f46e5;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:bold}ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--border)}li.done span{text-decoration:line-through;opacity:0.5}.del{background:#ef4444;padding:5px 10px;font-size:12px}</style></head><body><div class="app"><div class="top"><h2 style="margin:0;color:#4f46e5;">مُنجز - IBR Store</h2><button onclick="document.body.classList.toggle('dark')" style="background:#64748b;">🌙</button></div><div style="font-size:13px;margin-bottom:5px;">الإنجاز: <b id="pct">0%</b></div><div class="prog-bg"><div class="prog-fill" id="fill"></div></div><div class="input-group"><input type="text" id="taskInput" placeholder="أضف مهمة..."><button onclick="addTask()">إضافة</button></div><ul id="list"></ul></div><script>let tasks=JSON.parse(localStorage.getItem('ibr_tasks')||'[]');function render(){localStorage.setItem('ibr_tasks',JSON.stringify(tasks));const d=tasks.filter(t=>t.done).length,p=tasks.length?Math.round((d/tasks.length)*100):0;document.getElementById('pct').innerText=p+'%';document.getElementById('fill').style.width=p+'%';document.getElementById('list').innerHTML=tasks.map((t,i)=>\`<li class="\${t.done?'done':''}"><span onclick="toggle(\${i})" style="cursor:pointer;flex:1;">\${t.done?'✅':'⬜'} \${t.text}</span><button class="del" onclick="rem(\${i})">حذف</button></li>\`).join('')}function addTask(){const i=document.getElementById('taskInput');if(!i.value.trim())return;tasks.push({text:i.value.trim(),done:false});i.value='';render()}function toggle(i){tasks[i].done=!tasks[i].done;render()}function rem(i){tasks.splice(i,1);render()}render();<\/script></body></html>`
+            },
+            {
+                id: 'ibr-2',
+                name: 'لعبة X-O الذكية',
+                platform: 'web',
+                version: 'v1.0.0',
+                description: 'تحدَّ الذكاء الاصطناعي في لعبة إكس-أو الكلاسيكية مع حساب النقاط.',
+                color: '#ec4899',
+                fileExt: '.html',
+                sourceType: 'code',
+                size: '2.8 KB',
+                downloads: 310,
+                updatedAt: '2026/12/26',
+                history: [{ version: 'v1.0.0', changelog: 'إطلاق اللعبة على IBR Store', date: '2026/12/26' }],
+                htmlCode: `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,sans-serif;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0}.score{display:flex;gap:20px;margin-bottom:15px;background:#1e293b;padding:10px 24px;border-radius:50px}.board{display:grid;grid-template-columns:repeat(3,90px);gap:10px;margin:15px 0}.cell{width:90px;height:90px;background:#1e293b;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;cursor:pointer}.X{color:#38bdf8}.O{color:#f43f5e}button{background:#4f46e5;color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:bold}</style></head><body><h2>X - O | IBR Store</h2><div class="score"><span>أنت: <b id="sx">0</b></span><span>الكمبيوتر: <b id="so">0</b></span></div><div id="st">دورك للعب!</div><div class="board" id="b"></div><button onclick="rst()">جولة جديدة</button><script>let b=Array(9).fill(''),act=true,sc={X:0,O:0};const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function drw(){document.getElementById('b').innerHTML=b.map((v,i)=>\`<div class="cell \${v}" onclick="p(\${i})">\${v}</div>\`).join('')}function cw(arr){for(let[x,y,z]of w)if(arr[x]&&arr[x]===arr[y]&&arr[x]===arr[z])return arr[x];return arr.includes('')?null:'draw'}function p(i){if(!act||b[i])return;b[i]='X';drw();if(fin())return;act=false;setTimeout(()=>{let m=fb('O')??fb('X')??b.findIndex(v=>v==='');if(m!==-1)b[m]='O';act=true;drw();fin()},300)}function fb(pl){for(let i=0;i<9;i++){if(!b[i]){b[i]=pl;if(cw(b)===pl){b[i]='';return i}b[i]=''}}return null}function fin(){const r=cw(b);if(!r){document.getElementById('st').innerText='دورك!';return false}act=false;if(r==='draw')document.getElementById('st').innerText='تعادل!';else{sc[r]++;document.getElementById('sx').innerText=sc.X;document.getElementById('so').innerText=sc.O;document.getElementById('st').innerText=r==='X'?'🎉 فزت!':'🤖 فاز الكمبيوتر!'}return true}function rst(){b=Array(9).fill('');act=true;document.getElementById('st').innerText='دورك!';drw()}drw();<\/script></body></html>`
+            
